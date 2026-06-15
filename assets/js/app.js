@@ -157,8 +157,7 @@ function onEdit(ele){
                spinner.classList.add('d-none');
                snackarbar('Failed to edit todo', 'error')
             }
-                                   
-    
+              
          }
 
 

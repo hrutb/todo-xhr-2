@@ -6,7 +6,7 @@ let todo_url = `${base_url}/todos`;
 const todoForm = document.getElementById('todoForm');
 const todoContainer = document.getElementById('todoContainer');
 const completedControl = document.getElementById('completed');
-const titleControl= document.getElementById('titleControl');
+const titleControl= document.getElementById('title');
 const spinner=  document.getElementById('spinner');
 const addTodo =document.getElementById('addTodo');
 const updateTodo =document.getElementById('updateTodo');
@@ -86,18 +86,22 @@ function onSubmit(eve){
     spinner.classList.remove('d-none')
      let xhr = new XMLHttpRequest() ; 
          xhr.open('POST', todo_url);
-         xhr.setRequestHeader('content-type', 'application/type'); 
-         xhr.setRequestHeader('Autho', 'Get token from');
-         xhr.send(JSON.parse(newObj));
+         
+        //  xhr.setRequestHeader('content-type', 'application/type'); 
+        //  xhr.setRequestHeader('Autho', 'Get token from');
+         
+         xhr.send(JSON.stringify(newObj));
        
          xhr.onload = function(){ 
           
          if(xhr.status>=200 && xhr.status<=299){ 
-                let res = JSON.parse(xhr.response); 
+                
+            let res = JSON.parse(xhr.response);
+
             let div= document.createElement('div');
                 div.className = 'col-md-6 mb-5';
                 div.id= res.id; 
-                div.innerHMTL =`    <div class="card">
+                div.innerHTML =` <div class="card">
                                         <div class="card-header">
                                         </div>
                                     <div class="card-body">
@@ -111,9 +115,9 @@ function onSubmit(eve){
                                     </div>`
                                     
             todoContainer.prepend(div);
-
-            spinner.classList.add('d-none')
-            snackarbar('Todo added successfully', 'success')
+            
+            spinner.classList.add('d-none') ;
+            snackarbar('Todo added successfully', 'success') ;
               
           }else{ 
                spinner.classList.add('d-none')

@@ -99,14 +99,14 @@ function onSubmit(eve){
             let res = JSON.parse(xhr.response);
 
             let div= document.createElement('div');
-                div.className = 'col-md-6 mb-5';
+                div.className = 'col-md-6 mb-4';
                 div.id= res.id; 
                 div.innerHTML =` <div class="card">
                                         <div class="card-header">
                                         </div>
                                     <div class="card-body">
                                     <h3>Title:<span>${newObj.title}</span></h3>
-                                    <h4>Status:<span class="badge ${newObj.completed ? "badge-success" :"badge-danger"}">${newObj.completed ? "Completed":"Pending"}</span></h4>
+                                    <h4>Status:<span class="badge ${newObj.completed ? "badge-success" :"badge-danger"}" >${newObj.completed ? "Completed":"Pending"}</span></h4>
                                     </div>
                                     <div class="card-footer d-flex justify-content-between ">
                                         <button onclick='onEdit(this)' class="btn btn-inline-block btn-outline-primary">Edit</button>
@@ -129,6 +129,41 @@ function onSubmit(eve){
 }
 
 
+function onRemove(ele){ 
+                 let removeId=ele.closest('.col-md-6').id;
+                
+                 let removeUrl = `${base_url}/todos/${removeId}`; 
+
+
+                Swal.fire({
+                    title: "Are you sure?",
+                    text: "You won't be able to revert this!",
+                    icon: "warning",
+                    showCancelButton: true,
+                    confirmButtonColor: "#3085d6",
+                    cancelButtonColor: "#d33",
+                    confirmButtonText: "Yes, delete it!"
+                    }).then((result) => {
+                    if (result.isConfirmed) {
+                        
+                        let xhr  =new XMLHttpRequest(); 
+                         xhr.open('DELETE', removeUrl);
+                         xhr.setRequestHeader('content-type', 'application/type')
+                         xhr.setRequestHeader('Autho', 'Get token from')
+
+                         xhr.send(null);
+        
+                         xhr.onload= function(){ 
+                             if(xhr.status>=200 && xhr.status<=299){ 
+                                ele.closest('.col-md-6').remove(); 
+                                snackarbar('todo deleted successfully...!','success');     
+                             }
+        
+                          }
+                    }
+                });
+}
+
 
 function onEdit(ele){ 
       let editId= ele.closest('.col-md-6').id;
@@ -146,13 +181,13 @@ function onEdit(ele){
        
          xhr.send(null);
         
-         xhr.onload  =function(){ 
+         xhr.onload=function(){ 
       
-        if(xhr.status>=200 && xhr.status>=299){
+        if(xhr.status>=200 && xhr.status<=299){
         
             let editObj = JSON.parse(xhr.response);
               titleControl.value = editObj.title ; 
-              completedControl.value = editObj.completed; 
+              completedControl.value = editObj.completed ? "Yes" : "No" ; 
 
               addTodo.classList.add('d-none');
               updateTodo.classList.remove('d-none');
@@ -170,8 +205,8 @@ function onEdit(ele){
 
 
 function onUpdate(){ 
-        let udpateId= localStorage.getItem('EditId');
-        let updateUrl = `${base_url}/todos/${udpateId}` ;
+        let updateId= localStorage.getItem('EditId');
+        let updateUrl = `${base_url}/todos/${updateId}` ;
         let updateObj = { 
                  title:titleControl.value , 
                  completed:completedControl.value
@@ -184,23 +219,25 @@ function onUpdate(){
              xhr.onload = function(){
                  if(xhr.status>=200 && xhr.status<=299){ 
                      let div = document.getElementById(updateId);
-                     div.innerHTML =` <div class="card">
-                                        <div class="card-header">
-                                        </div>
-                                    <div class="card-body">
-                                    <h3>Title:<span>${updateObj.title}</span></h3>
-                                    <h4>Status:<span class="badge ${updateObj.completed ? "badge-success" :"badge-danger"}">${updateObj.completed ? "Completed":"Pending"}</span></h4>
-                                    </div>
-                                    <div class="card-footer d-flex justify-content-between ">
-                                        <button onclick='onEdit(this)' class="btn btn-inline-block btn-outline-primary">Edit</button>
-                                        <button onclick='onRemove(this)' class="btn btn-inline-block btn-outline-danger">Delete</button>
-                                    </div>
-                                    </div>`
-                       
-                    addTodo.classList.remove('d-none');
-                    updateTodo.classList.add('d-none');
-                    todoForm.reset();
-                    spinner.classList.add('d-none');              
+                        div.innerHTML= ` <div class="card">
+                                            <div class="card-header">
+                                            </div>
+                                          <div class="card-body">
+                                             <h3>Title:<span>${updateObj.title}</span></h3>
+                                             <h4>Status:<span class="badge ${updateObj.completed ? "badge-success" :"badge-danger"}" >${updateObj.completed ? "Completed":"Pending"}</span></h4>
+                                           </div>
+                                         <div class="card-footer d-flex justify-content-between ">
+                                            <button onclick='onEdit(this)' class="btn btn-inline-block btn-outline-primary">Edit</button>
+                                            <button onclick='onRemove(this)' class="btn btn-inline-block btn-outline-danger">Delete</button>
+                                          </div>
+                                         </div>` 
+
+                        addTodo.classList.remove('d-none');
+                        updateTodo.classList.add('d-none');
+
+                        todoForm.reset();
+                    
+                        spinner.classList.add('d-none');              
                  
                   }else{ 
                     spinner.classList.add('d-none');

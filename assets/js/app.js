@@ -238,7 +238,8 @@ function onUpdate(){
                         todoForm.reset();
                     
                         spinner.classList.add('d-none');              
-                 
+                        snackarbar('todo updated successfully...!','success');     
+                             
                   }else{ 
                     spinner.classList.add('d-none');
                     snackarbar('Failed to update todo..!','error')
@@ -248,10 +249,17 @@ function onUpdate(){
 
 
 
-
+function keyHandler(eve){ 
+    if(eve.key=== "Enter"){
+       eve.preventDefault() ; 
+        onUpdate();   
+    }    
+}
 
 
 
 todoForm.addEventListener('submit' , onSubmit);
 
 updateTodo.addEventListener('click', onUpdate);
+
+todoForm.addEventListener('keydown' , keyHandler);

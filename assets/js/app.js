@@ -81,7 +81,7 @@ function onSubmit(eve){
 
  let newObj ={  
           title:titleControl.value , 
-          completed: completedControl.value 
+          completed: completedControl.value === "Yes"
      }
     spinner.classList.remove('d-none')
      let xhr = new XMLHttpRequest() ; 
@@ -253,7 +253,7 @@ function keyHandler(eve){
     if(eve.key=== "Enter"){
        eve.preventDefault() ; 
         onUpdate();   
-    }    
+    }     
 }
 
 

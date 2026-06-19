@@ -115,7 +115,7 @@ function onSubmit(eve){
                                     </div>`
                                     
             todoContainer.prepend(div);
-            
+             todoForm.reset();
             spinner.classList.add('d-none') ;
             snackarbar('Todo added successfully', 'success') ;
               
